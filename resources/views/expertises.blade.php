@@ -227,19 +227,19 @@
                 <ul>
                     <li>
                         <span class="footer-contact-icon">📱</span>
-                        <a href="https://wa.me/243993676906" target="_blank">WhatsApp : +243 993676906</a>
+                        <a href="{{ $siteSettings->whatsappUrl() }}" target="_blank" rel="noopener noreferrer">WhatsApp : {{ $siteSettings->phone }}</a>
                     </li>
                     <li>
                         <span class="footer-contact-icon">📞</span>
-                        <a href="tel:+243993676906">Tél : +243 993676906</a>
+                        <a href="{{ $siteSettings->telHref() }}">Tél : {{ $siteSettings->phone }}</a>
                     </li>
                     <li>
                         <span class="footer-contact-icon">✉️</span>
-                        <a href="mailto:laitech64@gmail.com">laitech64@gmail.com</a>
+                        <a href="mailto:{{ $siteSettings->email }}">{{ $siteSettings->email }}</a>
                     </li>
                     <li>
                         <span class="footer-contact-icon">📍</span>
-                        <span>Goma, RDC</span>
+                        <span>{{ $siteSettings->address }}</span>
                     </li>
                                         </ul>
                         
@@ -264,9 +264,9 @@
                     </div>
             <div class="footer-hours">
                 <h4>Heures d'ouverture</h4>
-                <p>Lundi - Vendredi : 8h00 - 17h00</p>
-                <p>Samedi : 9h00 - 14h00</p>
-                <p class="status-open">Atelier ouvert aux visites</p>
+                <p>{{ $siteSettings->opening_hours_weekdays }}</p>
+                <p>{{ $siteSettings->opening_hours_saturday }}</p>
+                <p class="status-open">{{ $siteSettings->opening_status }}</p>
             </div>
         </div>
         <div style="text-align: center; padding-top: 2rem; border-top: 1px solid var(--border-color); margin-top: 2rem;">

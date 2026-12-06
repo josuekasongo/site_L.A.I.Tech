@@ -127,7 +127,7 @@
                             </div>
                             <div>
                                 <h4>Téléphone</h4>
-                                <p><a href="tel:+243993676906">+243 993676906</a></p>
+                                <p><a href="{{ $siteSettings->telHref() }}">{{ $siteSettings->phone }}</a></p>
                             </div>
                         </div>
 
@@ -138,7 +138,7 @@
                             </div>
                             <div>
                                 <h4>E-mail</h4>
-                                <p><a href="mailto:laitech64@gmail.com">laitech64@gmail.com</a></p>
+                                <p><a href="mailto:{{ $siteSettings->email }}">{{ $siteSettings->email }}</a></p>
                             </div>
                         </div>
 
@@ -149,14 +149,14 @@
                             </div>
                             <div>
                                 <h4>Adresse de l'Atelier</h4>
-                                <p>Goma, République Démocratique du Congo</p>
+                                <p>{{ $siteSettings->full_address }}</p>
                             </div>
                         </div>
 
                         <!-- Devise -->
                         <div class="contact-motto-box">
                             <h5>Notre Devise</h5>
-                            <p>« De l'idée à l'innovation, de l'innovation à la réalisation. »</p>
+                            <p>{{ $siteSettings->hero_subtitle }}</p>
                         </div>
                     </div>
 
@@ -306,27 +306,27 @@
                 <ul>
                     <li>
                         <span class="footer-contact-icon">📱</span>
-                        <a href="https://wa.me/243993676906" target="_blank">WhatsApp : +243 993676906</a>
+                        <a href="{{ $siteSettings->whatsappUrl() }}" target="_blank" rel="noopener noreferrer">WhatsApp : {{ $siteSettings->phone }}</a>
                     </li>
                     <li>
                         <span class="footer-contact-icon">📞</span>
-                        <a href="tel:+243993676906">Tél : +243 993676906</a>
+                        <a href="{{ $siteSettings->telHref() }}">Tél : {{ $siteSettings->phone }}</a>
                     </li>
                     <li>
                         <span class="footer-contact-icon">✉️</span>
-                        <a href="mailto:laitech64@gmail.com">laitech64@gmail.com</a>
+                        <a href="mailto:{{ $siteSettings->email }}">{{ $siteSettings->email }}</a>
                     </li>
                     <li>
                         <span class="footer-contact-icon">📍</span>
-                        <span>Goma, RDC</span>
+                        <span>{{ $siteSettings->address }}</span>
                     </li>
                 </ul>
             </div>
             <div class="footer-hours">
                 <h4>Heures d'ouverture</h4>
-                <p>Lundi - Vendredi : 8h00 - 17h00</p>
-                <p>Samedi : 9h00 - 14h00</p>
-                <p class="status-open">Atelier ouvert aux visites</p>
+                <p>{{ $siteSettings->opening_hours_weekdays }}</p>
+                <p>{{ $siteSettings->opening_hours_saturday }}</p>
+                <p class="status-open">{{ $siteSettings->opening_status }}</p>
             </div>
         </div>
         <div style="text-align: center; padding-top: 2rem; border-top: 1px solid var(--border-color); margin-top: 2rem;">

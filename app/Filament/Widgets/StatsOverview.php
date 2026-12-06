@@ -2,6 +2,7 @@
 
 namespace App\Filament\Widgets;
 
+use App\Filament\Pages\ManageSiteSettings;
 use App\Filament\Resources\ContactResource;
 use App\Filament\Resources\IdeaResource;
 use App\Filament\Resources\ProductResource;
@@ -23,7 +24,7 @@ class StatsOverview extends BaseWidget
 
     protected function getColumns(): int
     {
-        return 4;
+        return 3;
     }
 
     protected function getStats(): array
@@ -83,6 +84,13 @@ class StatsOverview extends BaseWidget
                 ->descriptionIcon('heroicon-m-users')
                 ->color('primary')
                 ->url(TeamMemberResource::getUrl('index'))
+                ->extraAttributes($cardAttributes),
+
+            Stat::make('Infos & Diaporama', 'Site')
+                ->description('Réseaux, contacts & accueil')
+                ->descriptionIcon('heroicon-m-cog-6-tooth')
+                ->color('info')
+                ->url(ManageSiteSettings::getUrl())
                 ->extraAttributes($cardAttributes),
 
             Stat::make('Site Public', 'En ligne')

@@ -34,8 +34,8 @@
 
                             <p style="margin:0; font-size:13px; color:#6b7280;">
                                 Cordialement,<br>
-                                <strong style="color:#111827;">L'équipe L.A.I. TECH</strong><br>
-                                Goma, RDC • +243 993 676 906 • laitech64@gmail.com
+                                <strong style="color:#111827;">L'équipe {{ $siteSettings->site_name ?? 'L.A.I. TECH' }}</strong><br>
+                                {{ $siteSettings->address ?? 'Goma, RDC' }} • {{ $siteSettings->phone ?? '+243 993676906' }} • {{ $siteSettings->email ?? 'laitech64@gmail.com' }}
                             </p>
                         </td>
                     </tr>

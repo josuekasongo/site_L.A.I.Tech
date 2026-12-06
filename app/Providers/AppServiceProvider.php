@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\SiteSetting;
 use BezhanSalleh\FilamentLanguageSwitch\LanguageSwitch;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -24,6 +26,13 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->environment('production')) {
             URL::forceScheme('https');
         }
+
+        View::composer(
+            ['index', 'apropos', 'atelier', 'boutique', 'contact', 'expertises', 'labo', 'membres', 'partials.*', 'emails.*'],
+            static function ($view): void {
+                $view->with('siteSettings', SiteSetting::current());
+            }
+        );
 
         LanguageSwitch::configureUsing(function (LanguageSwitch $switch) {
             $switch

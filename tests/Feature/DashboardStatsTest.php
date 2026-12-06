@@ -26,13 +26,15 @@ class DashboardStatsTest extends TestCase
             ->assertSee('Projets du Labo')
             ->assertSee("Projets de l'Atelier")
             ->assertSee("Membres de l'équipe")
+            ->assertSee('Infos &amp; Diaporama', false)
             ->assertSee('Site Public')
             ->assertSee('/admin/products', false)
             ->assertSee('/admin/contacts', false)
             ->assertSee('/admin/ideas', false)
             ->assertSee('/admin/services', false)
             ->assertSee('/admin/projects', false)
-            ->assertSee('/admin/team-members', false);
+            ->assertSee('/admin/team-members', false)
+            ->assertSee('/admin/manage-site-settings', false);
 
         $this->get('/admin')->assertOk();
     }

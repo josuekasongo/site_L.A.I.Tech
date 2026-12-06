@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\SiteSetting;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
@@ -29,9 +30,11 @@ class AdminReplyMail extends Mailable
      */
     public function envelope(): Envelope
     {
+        $settings = SiteSetting::current();
+
         return new Envelope(
             replyTo: [
-                new Address('laitech64@gmail.com', 'L.A.I. TECH'),
+                new Address($settings->email ?: 'laitech64@gmail.com', $settings->site_name ?: 'L.A.I. TECH'),
             ],
             subject: $this->replySubject,
         );

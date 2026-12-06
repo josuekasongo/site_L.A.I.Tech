@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Actions\ReplyActionHelper;
 use App\Filament\Resources\IdeaResource\Pages;
 use App\Filament\Resources\IdeaResource\RelationManagers;
 use App\Models\Idea;
@@ -35,7 +36,8 @@ class IdeaResource extends Resource
                             Forms\Components\TextInput::make('sector')->label('Secteur')->required(),
                         ]),
                         Forms\Components\RichEditor::make('description')->label('Description du projet')->required()->columnSpanFull(),
-                    ])
+                    ]),
+                ReplyActionHelper::replyHistorySection(),
             ]);
     }
 
@@ -52,13 +54,19 @@ class IdeaResource extends Resource
                     ->limit(60)
                     ->tooltip(fn ($record) => strip_tags($record->description))
                     ->searchable(),
+                ReplyActionHelper::statusColumn(),
                 Tables\Columns\TextColumn::make('created_at')->label('Reçu le')->dateTime()->sortable(),
             ])
             ->filters([
-                //
+                ReplyActionHelper::repliedFilter(),
             ])
             ->defaultSort('created_at', 'desc')
             ->actions([
+                ReplyActionHelper::tableAction(
+                    'idée / proposition',
+                    fn (Idea $record): string => 'Re: Votre idée (' . $record->sector . ') - L.A.I. TECH',
+                    fn (Idea $record): string => trim(html_entity_decode(strip_tags($record->description))),
+                ),
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),

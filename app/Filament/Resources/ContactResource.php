@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Actions\ReplyActionHelper;
 use App\Filament\Resources\ContactResource\Pages;
 use App\Filament\Resources\ContactResource\RelationManagers;
 use App\Models\Contact;
@@ -35,7 +36,8 @@ class ContactResource extends Resource
                             Forms\Components\TextInput::make('subject')->label('Sujet')->required()->columnSpanFull(),
                         ]),
                         Forms\Components\Textarea::make('message')->label('Message')->required()->columnSpanFull()->rows(5),
-                    ])
+                    ]),
+                ReplyActionHelper::replyHistorySection(),
             ]);
     }
 
@@ -51,13 +53,19 @@ class ContactResource extends Resource
                     ->limit(50)
                     ->tooltip(fn ($record) => $record->message)
                     ->searchable(),
+                ReplyActionHelper::statusColumn(),
                 Tables\Columns\TextColumn::make('created_at')->label('Reçu le')->dateTime()->sortable(),
             ])
             ->filters([
-                //
+                ReplyActionHelper::repliedFilter(),
             ])
             ->defaultSort('created_at', 'desc')
             ->actions([
+                ReplyActionHelper::tableAction(
+                    'message de contact',
+                    fn (Contact $record): string => 'Re: ' . $record->subject . ' - L.A.I. TECH',
+                    fn (Contact $record): string => $record->message,
+                ),
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),

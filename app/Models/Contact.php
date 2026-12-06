@@ -9,5 +9,18 @@ class Contact extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'email', 'subject', 'message'];
+    protected $fillable = [
+        'name',
+        'email',
+        'subject',
+        'message',
+        'reply_subject',
+        'reply_message',
+        'replied_at',
+        'replied_by',
+    ];
+
+    protected $casts = [
+        'replied_at' => 'datetime',
+    ];
 }

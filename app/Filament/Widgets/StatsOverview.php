@@ -19,6 +19,8 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class StatsOverview extends BaseWidget
 {
+    protected static bool $isLazy = false;
+
     protected function getColumns(): int
     {
         return 4;
